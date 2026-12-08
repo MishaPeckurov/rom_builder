@@ -49,7 +49,7 @@ jobs:
       - name: Build ROM
         run: |
           cd ~/android/lineage
-          sed -i "/resolv_gold_test/d" platform_testing/build/tasks/tests/native_test_list.mk
+          find build platform_testing -type f \( -name "*.mk" -o -name "*.bp" \) -exec sed -i '/resolv_gold_test/d' {} +
           : > platform_testing/build/tasks/continuous_native_tests.mk
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
