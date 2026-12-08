@@ -28,7 +28,7 @@ jobs:
       - name: Setup Repo & Git
         run: |
           mkdir -p ~/bin
-          curl -L https://googleapis.comgit-repo-downloads/repo -o ~/bin/repo
+          curl -L https://googleapis.com -o ~/bin/repo
           chmod a+x ~/bin/repo
           echo "$HOME/bin" >> $GITHUB_PATH
           git config --global user.name "MishaPeckurov"
@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p ~/android/lineage
           cd ~/android/lineage
-          repo init -u https://github.comLineageOS/android.git -b lineage-18.1 --depth=1 --git-lfs
+          repo init -u https://github.com -b lineage-18.1 --depth=1 --git-lfs
           mkdir -p .repo/local_manifests
           cat << 'XML' > .repo/local_manifests/sapphire.xml
           <?xml version="1.0" encoding="UTF-8"?>
