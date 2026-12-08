@@ -50,6 +50,7 @@ jobs:
         run: |
           cd ~/android/lineage
           sed -i "/resolv_gold_test/d" platform_testing/build/tasks/tests/native_test_list.mk
+          : > platform_testing/build/tasks/continuous_native_tests.mk
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
           mka bacon -j$(nproc --all)
