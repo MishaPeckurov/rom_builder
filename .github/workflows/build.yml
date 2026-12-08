@@ -44,7 +44,7 @@ jobs:
             <project name="LineageOS/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" revision="lineage-18.1" />
           </manifest>
           XML
-          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+          repo sync -c --current-branch -j4 --force-sync --no-clone-bundle --no-tags || repo sync -c --current-branch -j2 --force-sync --no-clone-bundle --no-tags
 
       - name: Build ROM
         run: |
