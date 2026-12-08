@@ -32,7 +32,7 @@ jobs:
           chmod a+x ~/bin/repo
           echo "$HOME/bin" >> $GITHUB_PATH
           git config --global user.name "MishaPeckurov"
-          git config --global user.email "MishaPeckurov@https://github.com"
+          git config --global user.email "peckurovmihsa@gmail.com"
           git config --global color.ui false
 
       - name: Init LineageOS 18.1 Source
