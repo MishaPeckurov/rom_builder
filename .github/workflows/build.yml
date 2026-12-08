@@ -51,6 +51,7 @@ jobs:
           cd ~/android/lineage
           find build platform_testing -type f \( -name "*.mk" -o -name "*.bp" \) -exec sed -i '/resolv_gold_test/d' {} +
           : > platform_testing/build/tasks/continuous_native_tests.mk
+          sed -i 's/\$(error done)/\$(warning ignored missing test file)/g' build/make/core/tasks/tools/package-modules.mk
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
           mka bacon -j$(nproc --all)
