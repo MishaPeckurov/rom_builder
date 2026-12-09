@@ -42,6 +42,7 @@ jobs:
             <project name="MishaPeckurov/android_device_xiaomi_sapphire" path="device/xiaomi/sapphire" remote="github" revision="lineage-18.1" />
             <project name="MishaPeckurov/android_vendor_xiaomi_sapphire" path="vendor/xiaomi/sapphire" remote="github" revision="lineage-18.1" />
             <project name="LineageOS/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" revision="lineage-18.1" />
+            <remove-project name="platform/packages/modules/DnsResolver" />
             <remove-project name="LineageOS/android_packages_modules_DnsResolver" />
             <project name="MishaPeckurov/android_packages_modules_DnsResolver" path="packages/modules/DnsResolver" remote="github" revision="lineage-18.1" />
           </manifest>
