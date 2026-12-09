@@ -56,10 +56,12 @@ jobs:
           rm -rf packages/modules/DnsResolver/tests
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
-          mka bacon -j$(nproc --all)
+          mka systemimage vendorimage productimage systemextimage odmimage bootimage dtboimage -j$(nproc --all)
+          cd ~/android/lineage/out/target/product/sapphire
+          zip -r lineage-18.1-sapphire-images.zip system.img vendor.img product.img system_ext.img odm.img boot.img dtbo.img vbmeta*.img
 
       - name: Upload ROM to Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          files: ~/android/lineage/out/target/product/sapphire/lineage-18.1-*.zip
+          files: ~/android/lineage/out/target/product/sapphire/lineage-18.1-sapphire-images.zip
