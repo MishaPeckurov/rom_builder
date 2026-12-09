@@ -47,7 +47,7 @@ jobs:
           XML
           repo sync -c --current-branch -j4 --force-sync --no-clone-bundle --no-tags || repo sync -c --current-branch -j2 --force-sync --no-clone-bundle --no-tags
           rm -rf packages/modules/DnsResolver
-          git clone -b lineage-18.1 --depth=1 https://github.com packages/modules/DnsResolver
+          git clone -b lineage-18.1 --depth=1 https://github.com/MishaPeckurov/android_packages_modules_DnsResolver
           
       - name: Build ROM
         run: |
