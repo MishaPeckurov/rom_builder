@@ -34,7 +34,8 @@ jobs:
         run: |
           mkdir -p ~/android/lineage
           cd ~/android/lineage
-          repo init -u https://github.com/LineageOS/android.git -b lineage-18.1 --depth=1
+          LOS_REPO="https://github.com/LineageOS/android.git"
+          repo init -u "$LOS_REPO" -b lineage-18.1 --depth=1
           mkdir -p .repo/local_manifests
           cat << 'XML' > .repo/local_manifests/sapphire.xml
           <?xml version="1.0" encoding="UTF-8"?>
@@ -49,11 +50,6 @@ jobs:
       - name: Build ROM
         run: |
           cd ~/android/lineage
-          find build platform_testing -type f \( -name "*.mk" -o -name "*.bp" \) -exec sed -i '/resolv_gold_test/d' {} +
-          : > platform_testing/build/tasks/continuous_native_tests.mk
-          sed -i 's/\$(error done)/\$(warning ignored missing test file)/g' build/make/core/tasks/tools/package-modules.mk
-          sed -i 's/error/warning/g' build/make/core/tasks/tools/package-modules.mk && grep -rl 'resolv_gold_test' . 2>/dev/null | xargs -r sed -i '/resolv_gold_test/d'
-          rm -rf packages/modules/DnsResolver/tests
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
           mka systemimage vendorimage productimage systemextimage odmimage bootimage dtboimage -j$(nproc --all)
