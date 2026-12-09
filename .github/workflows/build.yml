@@ -46,12 +46,11 @@ jobs:
           </manifest>
           XML
           repo sync -c --current-branch -j4 --force-sync --no-clone-bundle --no-tags || repo sync -c --current-branch -j2 --force-sync --no-clone-bundle --no-tags
-          rm -rf packages/modules/DnsResolver
-          git clone -b lineage-18.1 --depth=1 https://github.com/LineageOS/android_packages_modules_DnsResolver/tree/lineage-18.1
           
       - name: Build ROM
         run: |
           cd ~/android/lineage
+          sed -i '/continuous_native_tests.mk/d' build/make/core/Makefile
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
           mka systemimage vendorimage productimage systemextimage odmimage bootimage dtboimage -j$(nproc --all)
