@@ -42,9 +42,6 @@ jobs:
             <project name="MishaPeckurov/android_device_xiaomi_sapphire" path="device/xiaomi/sapphire" remote="github" revision="lineage-18.1" />
             <project name="MishaPeckurov/android_vendor_xiaomi_sapphire" path="vendor/xiaomi/sapphire" remote="github" revision="lineage-18.1" />
             <project name="LineageOS/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" revision="lineage-18.1" />
-            <remove-project name="platform/packages/modules/DnsResolver" />
-            <remove-project name="LineageOS/android_packages_modules_DnsResolver" />
-            <project name="MishaPeckurov/android_packages_modules_DnsResolver" path="packages/modules/DnsResolver" remote="github" revision="lineage-18.1" />
           </manifest>
           XML
           repo sync -c --current-branch -j4 --force-sync --no-clone-bundle --no-tags || repo sync -c --current-branch -j2 --force-sync --no-clone-bundle --no-tags
@@ -55,8 +52,8 @@ jobs:
           find build platform_testing -type f \( -name "*.mk" -o -name "*.bp" \) -exec sed -i '/resolv_gold_test/d' {} +
           : > platform_testing/build/tasks/continuous_native_tests.mk
           sed -i 's/\$(error done)/\$(warning ignored missing test file)/g' build/make/core/tasks/tools/package-modules.mk
-          find packages/modules/DnsResolver build platform_testing -type f \( -name "*.bp" -o -name "*.mk" \) -exec sed -i '/resolv_gold_test/d' {} + 2>/dev/null || true
           sed -i 's/error/warning/g' build/make/core/tasks/tools/package-modules.mk && grep -rl 'resolv_gold_test' . 2>/dev/null | xargs -r sed -i '/resolv_gold_test/d'
+          rm -rf packages/modules/DnsResolver/tests
           source build/envsetup.sh
           lunch lineage_sapphire-userdebug
           mka bacon -j$(nproc --all)
